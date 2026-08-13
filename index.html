@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="vi" data-theme="vscode-dark" data-font-size="normal">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VietA11y Studio - Web Accessibility Auditor (VS Code Theme)</title>
+    <meta name="description" content="VietA11y Studio - Công cụ khám bệnh và sửa lỗi accessibility WCAG 2.1 giao diện VS Code dành cho Lập trình viên & Tester.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cascadia+Code:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <!-- Skip to Main Content Link -->
+    <a href="#main-editor" class="skip-link" id="i18n-skip-link">Nhảy tới trình biên tập chính</a>
+
+    <!-- VS Code Top Titlebar & Menu Header -->
+    <header class="vscode-titlebar">
+      <div class="titlebar-left">
+        <div class="vscode-logo" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#007acc" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M16.5 9.4 7.55 4.24a1 1 0 0 0-1.47.87v13.78a1 1 0 0 0 1.47.87l8.95-5.16a1 1 0 0 0 0-1.74z"></path>
+            <path d="m6 6 12 12"></path>
+          </svg>
+        </div>
+        <span class="app-title" id="i18n-app-title">VietA11y Studio — Accessibility Auditor (WCAG 2.1)</span>
+      </div>
+
+      <!-- Center Screen Tabs Navigation -->
+      <nav class="editor-tabs" aria-label="Màn hình làm việc">
+        <button type="button" class="editor-tab active" data-view="input-screen" id="nav-tab-1">
+          <span class="tab-icon">🌐</span>
+          <span id="i18n-nav-1">1. Nhập URL & Demo</span>
+        </button>
+        <button type="button" class="editor-tab" data-view="results-screen" id="nav-tab-2" disabled>
+          <span class="tab-icon">📊</span>
+          <span id="i18n-nav-2">2. Kết quả kiểm tra</span>
+        </button>
+        <button type="button" class="editor-tab" data-view="detail-screen" id="nav-tab-3" disabled>
+          <span class="tab-icon">🛠️</span>
+          <span id="i18n-nav-3">3. Chi tiết & Sửa Code</span>
+        </button>
+      </nav>
+
+      <!-- Right Accessibility Controls -->
+      <div class="titlebar-right">
+        <!-- Font Adjuster -->
+        <div class="vscode-btn-group">
+          <button type="button" id="font-decrease" title="Giảm cỡ chữ">A-</button>
+          <button type="button" id="font-reset" title="Cỡ chữ mặc định">A</button>
+          <button type="button" id="font-increase" title="Tăng cỡ chữ">A+</button>
+        </div>
+
+        <!-- High Contrast Mode Toggle -->
+        <button type="button" id="toggle-contrast" class="vscode-icon-btn" title="Chế độ Tương Phản Cao">
+          <span id="i18n-contrast-btn">☯️ High Contrast</span>
+        </button>
+
+        <!-- Language Switcher -->
+        <div class="lang-switcher">
+          <button type="button" id="lang-vi" class="lang-btn active">🇻🇳 VI</button>
+          <button type="button" id="lang-en" class="lang-btn">🇬🇧 EN</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- VS Code Main Workspace Container (Sidebar + Editor View) -->
+    <div class="vscode-workspace">
+      
+      <!-- VS Code Activity Bar (Far Left Icon Strip) -->
+      <aside class="activity-bar" aria-label="Thanh công cụ bên">
+        <button type="button" class="activity-icon active" title="Explorer / Quản lý kiểm tra A11y">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"></path>
+            <polyline points="13 2 13 9 20 9"></polyline>
+          </svg>
+        </button>
+        <button type="button" class="activity-icon" title="Search Violations / Tìm kiếm lỗi">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </button>
+      </aside>
+
+      <!-- VS Code Left Sidebar Explorer Panel -->
+      <aside class="sidebar-panel">
+        <div class="sidebar-header">
+          <span class="sidebar-title" id="i18n-sidebar-title">A11Y EXPLORER</span>
+        </div>
+
+        <!-- URL Input Scanner inside Sidebar -->
+        <div class="sidebar-section">
+          <form id="scan-form" class="sidebar-scan-form" novalidate>
+            <label for="url-input" class="sidebar-label" id="i18n-label-url">Địa chỉ website cần kiểm tra:</label>
+            <div class="sidebar-input-box">
+              <input 
+                id="url-input" 
+                name="url" 
+                type="url" 
+                placeholder="https://website-can-kiem-tra.com" 
+                value="https://example.com"
+                required
+              >
+            </div>
+            <button type="submit" id="btn-submit-scan" class="vscode-primary-btn">
+              <span>🚀</span> <span id="i18n-btn-scan">Bắt đầu kiểm tra</span>
+            </button>
+          </form>
+        </div>
+
+        <!-- Preset Demo Samples Section -->
+        <div class="sidebar-section">
+          <span class="sidebar-sub-title" id="i18n-demo-title">🧪 WEBSITE MẪU THỬ NGHIỆM:</span>
+          <div class="sidebar-preset-list">
+            <button type="button" class="sidebar-preset-item" data-demo="bus-ticket">
+              <span class="item-icon">🚌</span>
+              <div class="item-text">
+                <span class="item-name" id="i18n-demo1-name">Website Bán Vé Xe</span>
+                <span class="item-tag danger" id="i18n-demo1-tag">4 Lỗi A11y</span>
+              </div>
+            </button>
+
+            <button type="button" class="sidebar-preset-item" data-demo="registration">
+              <span class="item-icon">📝</span>
+              <div class="item-text">
+                <span class="item-name" id="i18n-demo2-name">Trang Đăng Ký Tài Khoản</span>
+                <span class="item-tag danger" id="i18n-demo2-tag">Lỗi Trang Đăng Ký</span>
+              </div>
+            </button>
+
+            <button type="button" class="sidebar-preset-item" data-demo="accessible">
+              <span class="item-icon">🌟</span>
+              <div class="item-text">
+                <span class="item-name" id="i18n-demo3-name">Website Chuẩn WCAG</span>
+                <span class="item-tag success" id="i18n-demo3-tag">Điểm 98/100</span>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Detected Issues Tree (Visible after scanning) -->
+        <div id="sidebar-issues-tree" class="sidebar-section hidden">
+          <span class="sidebar-sub-title">📋 DANH SÁCH LỖI PHÁT HIỆN:</span>
+          <div id="tree-items-container" class="tree-container">
+            <!-- Dynamically populated violation tree items -->
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main Editor View Canvas -->
+      <main id="main-editor" class="editor-view" tabindex="-1">
+
+        <!-- ========================================== -->
+        <!-- VIEW 1: MÀN HÌNH NHẬP & GIỚI THIỆU -->
+        <!-- ========================================== -->
+        <section id="input-screen" class="view-screen active-screen">
+          <div class="vscode-welcome-card">
+            <div class="welcome-header">
+              <span class="eyebrow-tag" id="i18n-eyebrow">BÁC SĨ KHÁM BỆNH CHO WEBSITE (WEB A11Y DOCTOR)</span>
+              <h1 id="i18n-hero-title">VietA11y Studio - Chẩn Đoán & Sửa Lỗi Truy Cập Website</h1>
+              <p id="i18n-hero-desc">
+                Hệ thống tự động truy cập website, kiểm tra các vấn đề khiến <strong>người lớn tuổi, người thị lực kém và người khiếm thị dùng Screen Reader</strong> gặp khó khăn. VietA11y chỉ ra vị trí chính xác và cung cấp đoạn code sửa chuẩn WCAG 2.1.
+              </p>
+            </div>
+
+            <!-- Presets Grid -->
+            <div class="preset-cards-grid">
+              <button type="button" class="vscode-card-preset" data-demo="bus-ticket">
+                <div class="card-icon">🚌</div>
+                <div class="card-body">
+                  <h3 id="i18n-demo1-title">Kịch bản: Website Bán Vé Xe Khách</h3>
+                  <p id="i18n-demo1-desc">Nút 'Đặt vé' không thể chọn bằng phím Tab, màu chữ xám mờ (Contrast 2.8:1), ảnh sơ đồ thiếu mô tả và ô mật khẩu thiếu nhãn.</p>
+                  <span class="card-action" id="i18n-demo1-btn">Chạy thử kịch bản này →</span>
+                </div>
+              </button>
+
+              <button type="button" class="vscode-card-preset" data-demo="registration">
+                <div class="card-icon">📝</div>
+                <div class="card-body">
+                  <h3 id="i18n-demo2-title">Kịch bản: Trang Đăng Ký Tài Khoản</h3>
+                  <p id="i18n-demo2-desc">Nút gửi chỉ có Icon không có văn bản cho Screen Reader, chữ điều khoản màu xám mờ và thiếu nhãn liên kết ô nhập.</p>
+                  <span class="card-action" id="i18n-demo2-btn">Chạy thử kịch bản này →</span>
+                </div>
+              </button>
+
+              <button type="button" class="vscode-card-preset" data-demo="accessible">
+                <div class="card-icon">🌟</div>
+                <div class="card-body">
+                  <h3 id="i18n-demo3-title">Kịch bản: Website Chuẩn WCAG 98/100</h3>
+                  <p id="i18n-demo3-desc">Mẫu website được tối ưu hoàn hảo, tương phản sắc nét, phím Tab mượt mà và thẻ ngữ nghĩa đầy đủ.</p>
+                  <span class="card-action" id="i18n-demo3-btn">Xem kịch bản mẫu →</span>
+                </div>
+              </button>
+            </div>
+
+            <!-- Target Audience Showcase -->
+            <div class="audience-section">
+              <h2 class="section-title" id="i18n-audience-title">Dự án VietA11y Phục Vụ Cho Ai?</h2>
+              <div class="audience-grid">
+                <div class="aud-card">
+                  <span class="aud-icon">💻</span>
+                  <h3 id="i18n-aud1-title">Lập trình viên Web</h3>
+                  <p id="i18n-aud1-desc">Kiểm tra nhanh website theo chuẩn WCAG 2.1 và có ngay code mẫu chuẩn để copy-paste sửa lỗi.</p>
+                </div>
+                <div class="aud-card">
+                  <span class="aud-icon">🏬</span>
+                  <h3 id="i18n-aud2-title">Công ty & Doanh nghiệp</h3>
+                  <p id="i18n-aud2-desc">Tăng trải nghiệm người dùng, tiếp cận thêm 15% khách hàng là người lớn tuổi và người khuyết tật.</p>
+                </div>
+                <div class="aud-card">
+                  <span class="aud-icon">🧪</span>
+                  <h3 id="i18n-aud3-title">Tester / QA Kiểm Thử</h3>
+                  <p id="i18n-aud3-desc">Kiểm tra chất lượng giao diện, tìm các lỗi trải nghiệm phím Tab và máy đọc màn hình tự động.</p>
+                </div>
+                <div class="aud-card">
+                  <span class="aud-icon">🏫</span>
+                  <h3 id="i18n-aud4-title">Trường học & Cơ quan</h3>
+                  <p id="i18n-aud4-desc">Đảm bảo cổng thông tin điện tử phục vụ tốt cho người lớn tuổi, cán bộ hưu trí và cộng đồng.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- VIEW 2: MÀN HÌNH KẾT QUẢ KIỂM TRA -->
+        <!-- ========================================== -->
+        <section id="results-screen" class="view-screen hidden-screen">
+          <div class="results-layout">
+            <!-- Results Top Header Bar -->
+            <div class="results-header-bar">
+              <div class="scanned-info">
+                <span class="info-label" id="i18n-res-url-label">Website đang kiểm tra:</span>
+                <a id="res-target-url" class="target-link" href="#" target="_blank" rel="noreferrer">https://website.com</a>
+                <span id="res-scan-time" class="timestamp-tag">Vừa xong</span>
+              </div>
+              <div class="res-actions">
+                <button type="button" id="btn-rescan-top" class="vscode-btn">🔄 <span id="i18n-btn-rescan">Quét lại</span></button>
+                <button type="button" id="btn-export-report" class="vscode-btn">📄 <span id="i18n-btn-export">Tải báo cáo JSON</span></button>
+              </div>
+            </div>
+
+            <!-- Score Metric & Stats Grid -->
+            <div class="metrics-dashboard">
+              <div class="score-card">
+                <div class="score-ring-container">
+                  <svg class="score-svg" viewBox="0 0 120 120">
+                    <circle class="score-bg-ring" cx="60" cy="60" r="50"></circle>
+                    <circle id="score-progress-ring" class="score-fill-ring" cx="60" cy="60" r="50" stroke-dasharray="314" stroke-dashoffset="88"></circle>
+                  </svg>
+                  <div class="score-text-box">
+                    <span id="res-score-value" class="score-num">72</span>
+                    <span class="score-max">/100</span>
+                  </div>
+                </div>
+                <div class="score-meta">
+                  <h2 id="i18n-score-title">Điểm Tổng Accessibility</h2>
+                  <p id="res-score-status" class="score-badge warning">Cần cải thiện (Moderate)</p>
+                </div>
+              </div>
+
+              <div class="stats-counters-grid">
+                <div class="stat-box critical-stat">
+                  <span class="stat-title" id="i18n-stat-crit">🔴 Lỗi Nghiêm Trọng</span>
+                  <span id="stat-count-critical" class="stat-num">3</span>
+                  <span class="stat-sub" id="i18n-stat-crit-sub">Cần sửa ngay lập tức</span>
+                </div>
+                <div class="stat-box moderate-stat">
+                  <span class="stat-title" id="i18n-stat-mod">🟠 Lỗi Trung Bình</span>
+                  <span id="stat-count-moderate" class="stat-num">7</span>
+                  <span class="stat-sub" id="i18n-stat-mod-sub">Ảnh hưởng trải nghiệm</span>
+                </div>
+                <div class="stat-box warning-stat">
+                  <span class="stat-title" id="i18n-stat-warn">🟡 Cảnh Báo A11y</span>
+                  <span id="stat-count-warning" class="stat-num">12</span>
+                  <span class="stat-sub" id="i18n-stat-warn-sub">Nên được tối ưu</span>
+                </div>
+                <div class="stat-box pass-stat">
+                  <span class="stat-title" id="i18n-stat-pass">🟢 Kiểm Tra Đạt</span>
+                  <span id="stat-count-passed" class="stat-num">28</span>
+                  <span class="stat-sub" id="i18n-stat-pass-sub">Đạt tiêu chuẩn WCAG</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Screenshot & Violation List Split -->
+            <div class="results-content-layout">
+              <div class="screenshot-panel">
+                <div class="panel-header">
+                  <h3 id="i18n-shot-title">📷 Ảnh Chụp Màn Hình & Vị Trí Lỗi</h3>
+                  <span class="hint-pill" id="i18n-shot-hint">Viền đỏ khoanh vùng phần tử bị phát hiện</span>
+                </div>
+                <div class="screenshot-frame">
+                  <a id="screenshot-zoom-link" href="#" target="_blank">
+                    <img id="res-screenshot-img" src="" alt="Ảnh chụp kết quả đánh dấu vị trí lỗi trên giao diện website">
+                  </a>
+                </div>
+              </div>
+
+              <div class="violations-panel">
+                <div class="filter-toolbar">
+                  <input type="text" id="issues-search" placeholder="🔍 Tìm theo tên lỗi, thẻ HTML..." aria-label="Tìm kiếm lỗi">
+                  <div class="filter-tabs">
+                    <button type="button" class="filter-btn active" data-filter="all" id="filter-all">Tất cả</button>
+                    <button type="button" class="filter-btn" data-filter="critical" id="filter-crit">🔴 Nghiêm trọng</button>
+                    <button type="button" class="filter-btn" data-filter="serious" id="filter-mod">🟠 Trung bình</button>
+                  </div>
+                </div>
+
+                <div id="violations-container" class="violations-cards-list">
+                  <!-- Dynamically populated violation cards -->
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- VIEW 3: MÀN HÌNH CHI TIẾT LỖI & SỬA CODE -->
+        <!-- ========================================== -->
+        <section id="detail-screen" class="view-screen hidden-screen">
+          <div class="detail-top-nav">
+            <button type="button" id="btn-back-to-results" class="vscode-btn">
+              <span>←</span> <span id="i18n-btn-back">Quay lại danh sách kết quả</span>
+            </button>
+            <span class="wcag-standard-chip" id="det-wcag-tag">WCAG 2.1 AA (1.4.3)</span>
+          </div>
+
+          <div id="detail-content-card" class="detail-card">
+            <!-- Issue Header -->
+            <div class="issue-header-block">
+              <div class="issue-title-row">
+                <span id="det-severity-badge" class="badge danger-badge">🔴 Nghiêm trọng</span>
+                <h1 id="det-issue-title" class="issue-detail-title">Màu chữ có độ tương phản thấp (Low Contrast)</h1>
+              </div>
+              <p id="det-issue-desc" class="issue-lead-desc">
+                Chữ màu xám mờ trên nền trắng khiến người lớn tuổi hoặc người có thị lực kém rất khó đọc thông tin.
+              </p>
+            </div>
+
+            <!-- Section 1: User Impact -->
+            <div class="detail-section impact-box">
+              <h2 class="detail-sec-title">👥 <span id="i18n-sec-impact">Ảnh Hưởng Đến Đối Tượng Người Dùng Nào?</span></h2>
+              <div id="det-user-impact" class="impact-info-card">
+                <p>Người lớn tuổi, người thị lực kém hoặc người đang dùng thiết bị ngoài trời nắng không thể đọc được nội dung này.</p>
+              </div>
+            </div>
+
+            <!-- Section 2: Affected Element HTML -->
+            <div class="detail-section">
+              <h2 class="detail-sec-title">🎯 <span id="i18n-sec-element">Phần Tử Bị Lỗi (Target Element)</span></h2>
+              <div class="element-info-group">
+                <div class="selector-tag-row">
+                  <span class="tag-label">CSS Selector:</span>
+                  <code id="det-selector-string" class="inline-code">p.description</code>
+                </div>
+                <div class="code-preview-box">
+                  <div class="code-box-header">HTML snippet trong DOM bị lỗi:</div>
+                  <pre><code id="det-html-snippet" class="language-html">&lt;p class="description"&gt;Giảm 20% cho vé khứ hồi...&lt;/p&gt;</code></pre>
+                </div>
+              </div>
+            </div>
+
+            <!-- Section 3: Root Cause Explanation -->
+            <div class="detail-section">
+              <h2 class="detail-sec-title">🔬 <span id="i18n-sec-reason">Nguyên Nhân Gây Lỗi</span></h2>
+              <div id="det-failure-reason" class="reason-callout">
+                Tỷ lệ tương phản màu chữ thực tế là 2.8:1, không đạt tiêu chuẩn tối thiểu 4.5:1 của tổ chức W3C WCAG.
+              </div>
+            </div>
+
+            <!-- Section 4: VS Code Diff Editor (Code Lỗi ↔ Code Chuẩn WCAG) -->
+            <div class="detail-section">
+              <h2 class="detail-sec-title">🛠️ <span id="i18n-sec-fix">Hướng Dẫn & Mã Nguồn Sửa Lỗi (VS Code Diff View)</span></h2>
+              <p id="det-fix-explanation" class="fix-desc-text">
+                Thay đổi màu chữ từ xám mờ (#999999) sang màu xám đậm (#1e293b) để đạt tỷ lệ tương phản 7.1:1.
+              </p>
+
+              <div class="vscode-diff-editor">
+                <!-- Bad Code Pane -->
+                <div class="diff-pane bad-pane">
+                  <div class="pane-header">
+                    <span class="pane-tag bad">🔴 Code bị lỗi (Incorrect)</span>
+                  </div>
+                  <pre><code id="det-bad-code-block" class="language-html">&lt;p class="description" style="color: #999999;"&gt;Giảm 20% cho vé khứ hồi&lt;/p&gt;</code></pre>
+                </div>
+
+                <!-- Good Code Pane -->
+                <div class="diff-pane good-pane">
+                  <div class="pane-header">
+                    <span class="pane-tag good">🟢 Code đã sửa chuẩn WCAG 2.1</span>
+                    <button type="button" id="btn-copy-code" class="vscode-small-btn">📋 <span id="i18n-btn-copy">Sao chép Code</span></button>
+                  </div>
+                  <pre><code id="det-good-code-block" class="language-html">&lt;p class="description" style="color: #1e293b; font-weight: 500;"&gt;Giảm 20% cho vé khứ hồi&lt;/p&gt;</code></pre>
+                </div>
+              </div>
+            </div>
+
+            <!-- Section 5: Re-scan Simulation Banner -->
+            <div class="detail-section sim-fix-section">
+              <div class="sim-banner">
+                <div class="sim-info">
+                  <h3>⚡ Thử nghiệm sửa lỗi & Quét lại</h3>
+                  <p>Sau khi sửa code trên website, bạn có thể quét lại để xác minh điểm số gia tăng!</p>
+                </div>
+                <button type="button" id="btn-simulate-fix" class="vscode-primary-btn">
+                  <span>✨</span> <span id="i18n-btn-sim">Áp dụng mã đã sửa & Quét lại</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+
+    <!-- VS Code Bottom Status Bar -->
+    <footer class="vscode-statusbar">
+      <div class="statusbar-left">
+        <span class="status-item blue-bg">VietA11y Studio</span>
+        <span id="status-score-indicator" class="status-item">Score: --/100</span>
+        <span class="status-item">WCAG 2.1 AA</span>
+      </div>
+      <div class="statusbar-right">
+        <span class="status-item">UTF-8</span>
+        <span class="status-item">JavaScript</span>
+        <span class="status-item">🇻🇳 VI / 🇬🇧 EN</span>
+      </div>
+    </footer>
+
+    <!-- Loading Modal Overlay -->
+    <div id="loading-overlay" class="loading-modal hidden" aria-hidden="true" role="dialog">
+      <div class="loading-modal-card">
+        <div class="spinner-ring"></div>
+        <h2 id="loading-title" class="loading-modal-title">VietA11y Studio Đang Khám Bệnh Website...</h2>
+        <p id="loading-status-text" class="loading-modal-sub">Đang khởi chạy Playwright Chromium và phân tích WCAG DOM...</p>
+      </div>
+    </div>
+
+    <!-- Toast Popup Notification -->
+    <div id="toast-notification" class="toast-box hidden" role="status" aria-live="polite">
+      <span class="toast-icon">✅</span>
+      <span id="toast-message">Đã sao chép đoạn mã sửa lỗi chuẩn WCAG!</span>
+    </div>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
+
